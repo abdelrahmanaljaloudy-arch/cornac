@@ -71,8 +71,8 @@ Checks on the evaluation itself: the script's own Recall/NDCG equalled Cornac's 
 | Item | Link / contribution |
 |---|---|
 | Final `LAB8_ANALYSIS.md` URL | https://github.com/abdelrahmanaljaloudy-arch/cornac/blob/semester-investigation/LAB8_ANALYSIS.md |
-| Pull request URL | ⏳ added after merge |
-| Merged-commit URL | ⏳ added after merge |
-| Student 1 — meaningful contribution and commit link(s) | Abdelrahman Aljaloudy: evaluation script, CI workflow and protocol — [`78c6efc`](https://github.com/abdelrahmanaljaloudy-arch/cornac/commit/78c6efc39fc0f492a5c367a0e5849789b199a5fd); analysis record — ⏳ |
+| Pull request URL | [#2 — lab8-abdelrahman → semester-investigation](https://github.com/abdelrahmanaljaloudy-arch/cornac/pull/2) (merged with a merge commit, not squash) |
+| Merged-commit URL | [`ace023d9fb99b93a82b697f2766b47e41c2a1140`](https://github.com/abdelrahmanaljaloudy-arch/cornac/commit/ace023d9fb99b93a82b697f2766b47e41c2a1140) (parents `d29abad` and `d907ea0`) |
+| Student 1 — meaningful contribution and commit link(s) | Abdelrahman Aljaloudy: evaluation script, CI workflow and protocol — [`78c6efc`](https://github.com/abdelrahmanaljaloudy-arch/cornac/commit/78c6efc39fc0f492a5c367a0e5849789b199a5fd); analysis record — [`d907ea0`](https://github.com/abdelrahmanaljaloudy-arch/cornac/commit/d907ea0176dce5add804d9babbc420b28a160638) |
 | Student 2 — meaningful contribution and commit link(s), if applicable | Not applicable (individual) |
 | LLM assistance used (if any), and how its output was checked | Claude (Anthropic) helped write the evaluation script, the workflow and this record. Checked by: reading the fork's `RatioSplit`, `ranking_eval`, `Recall` and `NDCG` code to confirm the candidate rule, threshold and formulas; an independent re-computation of Recall@10/NDCG@10 inside the script that must match Cornac's per-user values (max difference 2.2 × 10⁻¹⁶); reproducing the README's BPR numbers exactly (0.1195 / 0.1500, seed 123); and copying every number in this file from the GitHub Actions log of run 47111480167. |
