@@ -1,0 +1,50 @@
+name: Lab9 - Split sensitivity (R1a)
+
+# Builds Cornac from this fork on a clean Ubuntu CPU runner and evaluates
+# MostPop vs BPR on MovieLens 100K under a random and a chronological 80/20
+# split (Lab 8 protocol, one factor changed).
+on:
+  push:
+    branches:
+      - semester-investigation
+      - 'lab9-*'
+
+permissions:
+  contents: read
+
+jobs:
+  split-sensitivity:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Check out the fork commit
+        uses: actions/checkout@v4
+
+      - name: Show the commit under test
+        run: |
+          echo "GITHUB_SHA=$GITHUB_SHA"
+          git log -1 --format='%H %an %s'
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install build and analysis tools
+        run: python -m pip install --upgrade pip wheel setuptools Cython "numpy>2.0.0" scipy matplotlib
+
+      - name: Build and install Cornac from this fork
+        run: python -m pip install -e .
+
+      - name: Show which Cornac is loaded
+        run: python -c "import cornac, numpy, scipy, matplotlib; print('cornac', cornac.__version__, cornac.__file__); print('numpy', numpy.__version__, 'scipy', scipy.__version__, 'matplotlib', matplotlib.__version__)"
+
+      - name: Random vs chronological split - MostPop vs BPR
+        run: python -m lab9.split_sensitivity --outdir lab9/results
+
+      - name: Upload results (CSV, JSON, figure)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lab9-results
+          path: lab9/results/
